@@ -5,7 +5,7 @@
 **API**: [ONS CMD API](https://api.beta.ons.gov.uk/v1) (Beta)
 **Authentication**: None required
 
-**Contents:** [API Endpoints](#api-endpoints) · [Rate Limiting](#rate-limiting) · [Commands & Usage](#commands--usage) · [Quick Reference](#quick-reference-all-flags) · [Download](#download-datasets) · [Status](#check-collection-status) · [Tree](#view-category-tree) · [Rename](#rename-folders) · [Files Per Dataset](#files-per-dataset) · [Output Structure](#output-structure) · [License](#license)
+**Contents:** [API Endpoints](UK-ONS#api-endpoints) · [Rate Limiting](UK-ONS#rate-limiting) · [Commands & Usage](UK-ONS#commands--usage) · [Quick Reference](UK-ONS#quick-reference-all-flags) · [Download](UK-ONS#download-datasets) · [Status](UK-ONS#check-collection-status) · [Tree](UK-ONS#view-category-tree) · [Rename](UK-ONS#rename-folders) · [Files Per Dataset](UK-ONS#files-per-dataset) · [Output Structure](UK-ONS#output-structure) · [License](UK-ONS#license)
 
 ## API Endpoints
 

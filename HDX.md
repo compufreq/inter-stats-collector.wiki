@@ -5,7 +5,7 @@
 **API**: [HDX CKAN API](https://data.humdata.org/faqs/devs)
 **Authentication**: None required for reads
 
-**Contents:** [About HDX](#about-hdx) · [Major Organizations](#major-organizations-on-hdx) · [API Endpoints](#api-endpoints) · [Commands & Usage](#commands--usage) · [Quick Reference](#quick-reference-all-flags) · [--scope](#--scope-organization-filter) · [--formats](#--formats) · [Download](#download-datasets) · [Status](#check-collection-status) · [Tree](#view-category-tree) · [Rename](#rename-folders) · [Organizations Reference](#hdx-organizations-reference) · [Files Per Dataset](#files-per-dataset) · [Output Structure](#output-structure) · [License](#license)
+**Contents:** [About HDX](HDX#about-hdx) · [Major Organizations](HDX#major-organizations-on-hdx) · [API Endpoints](HDX#api-endpoints) · [Commands & Usage](HDX#commands--usage) · [Quick Reference](HDX#quick-reference-all-flags) · [--scope](HDX#--scope-organization-filter) · [--formats](HDX#--formats) · [Download](HDX#download-datasets) · [Status](HDX#check-collection-status) · [Tree](HDX#view-category-tree) · [Rename](HDX#rename-folders) · [Organizations Reference](HDX#hdx-organizations-reference) · [Files Per Dataset](HDX#files-per-dataset) · [Output Structure](HDX#output-structure) · [License](HDX#license)
 
 ## About HDX
 
