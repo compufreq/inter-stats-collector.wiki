@@ -38,6 +38,39 @@ Reference endpoints: `/countries/` (249 countries), `/regions/` (6 regions), `/y
 | `--filter-codes` | ✓ | Filter by dataset codes (e.g., `population_2023,asylum-applications_2022`) |
 | `--folder-style` | ✓ | `display` (default) or `code` |
 
+### Quick Reference (All Flags)
+
+```bash
+# collect — all applicable flags for UNHCR
+inter-collect --stats unhcr \
+  --year-from <START_YEAR:int> \
+  --year-to <END_YEAR:int> \
+  collect \
+  -o <OUTPUT_DIR> \
+  -c <CONCURRENCY:int> \
+  -d <DELAY:seconds> \
+  --skip-existing | --no-skip-existing \
+  --retry-failed \
+  --filter-path <ENDPOINT_PATH:str> \
+  --filter-codes <ENDPOINT_YEAR1,ENDPOINT_YEAR2,...> \
+  --dry-run \
+  --verify \
+  --folder-style <display|code> \
+  -v
+
+# status — show collection progress
+inter-collect --stats unhcr status -o <OUTPUT_DIR>
+
+# tree — display endpoint/year hierarchy
+inter-collect --stats unhcr tree --depth <DEPTH:int> -v
+
+# rename — switch folder naming style
+inter-collect --stats unhcr rename <display|code> -o <OUTPUT_DIR> --dry-run -v
+```
+
+> **Not applicable for UNHCR:** `--scope`, `--formats` (silently ignored)
+> **Note:** `--concurrency` is auto-capped at **1** (sequential) due to strict rate limiting.
+
 ### Year Filtering (`--year-from` / `--year-to`)
 
 ```bash

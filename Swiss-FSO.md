@@ -33,6 +33,38 @@ Base URL: `https://ckan.opendata.swiss/api/3/action/`
 | `--filter-codes` | ✓ | Filter by CKAN package names |
 | `--folder-style` | ✓ | `display` (slugified) or `code` (raw CKAN names) |
 
+### Quick Reference (All Flags)
+
+```bash
+# collect — all applicable flags for Swiss FSO
+inter-collect --stats switzerland \
+  --scope <ORG_SLUG:str|all> \
+  --formats <csv,xls,ods,json> \
+  collect \
+  -o <OUTPUT_DIR> \
+  -c <CONCURRENCY:int> \
+  -d <DELAY:seconds> \
+  --skip-existing | --no-skip-existing \
+  --retry-failed \
+  --filter-path <GROUP_PATH:str> \
+  --filter-codes <PACKAGE1,PACKAGE2,...> \
+  --dry-run \
+  --verify \
+  --folder-style <display|code> \
+  -v
+
+# status — show collection progress
+inter-collect --stats switzerland status -o <OUTPUT_DIR>
+
+# tree — display category hierarchy
+inter-collect --stats switzerland tree --depth <DEPTH:int> -v
+
+# rename — switch folder naming style
+inter-collect --stats switzerland rename <display|code> -o <OUTPUT_DIR> --dry-run -v
+```
+
+> **Not applicable for Swiss FSO:** `--year-from`, `--year-to` (silently ignored)
+
 ### `--scope` (Organization Filter)
 
 Use `--scope` to select which organization's datasets to download. Accepts any opendata.swiss organization slug.

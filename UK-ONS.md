@@ -43,6 +43,36 @@ The ONS API has no documented hard rate limit but returns **429 Too Many Request
 | `--filter-codes` | ✓ | Filter by dataset codes (e.g., `cpih01,mm23`) |
 | `--folder-style` | ✓ | `display` (slugified titles) or `code` (raw codes) |
 
+### Quick Reference (All Flags)
+
+```bash
+# collect — all applicable flags for UK ONS
+inter-collect --stats uk collect \
+  -o <OUTPUT_DIR> \
+  -c <CONCURRENCY:int> \
+  -d <DELAY:seconds> \
+  --skip-existing | --no-skip-existing \
+  --retry-failed \
+  --filter-path <TAXONOMY_PATH:str> \
+  --filter-codes <CODE1,CODE2,...> \
+  --dry-run \
+  --verify \
+  --folder-style <display|code> \
+  -v
+
+# status — show collection progress
+inter-collect --stats uk status -o <OUTPUT_DIR>
+
+# tree — display category hierarchy
+inter-collect --stats uk tree --depth <DEPTH:int> -v
+
+# rename — switch folder naming style
+inter-collect --stats uk rename <display|code> -o <OUTPUT_DIR> --dry-run -v
+```
+
+> **Not applicable for UK ONS:** `--scope`, `--formats`, `--year-from`, `--year-to` (silently ignored)
+> **Note:** `--concurrency` is auto-capped at **2** regardless of the value passed.
+
 ### Download Datasets
 
 ```bash

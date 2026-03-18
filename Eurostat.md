@@ -35,6 +35,43 @@ Base URL: `https://ec.europa.eu/eurostat/api/dissemination`
 | `--filter-codes` | ✓ | Filter by dataset codes (e.g., `prc_hicp_midx,ei_bsin_q_r2`) |
 | `--folder-style` | ✓ | `display` (human-readable) or `code` (raw codes) |
 
+### Quick Reference (All Flags)
+
+```bash
+# collect — all applicable flags for Eurostat
+inter-collect --stats europe collect \
+  -o <OUTPUT_DIR> \
+  -c <CONCURRENCY:int> \
+  -d <DELAY:seconds> \
+  --skip-existing | --no-skip-existing \
+  --retry-failed \
+  --filter-path <CATALOG_PATH:str> \
+  --filter-codes <CODE1,CODE2,...> \
+  --dry-run \
+  --verify \
+  --folder-style <display|code> \
+  -v
+
+# extract — decompress .tsv.gz and .sdmx.xml.gz files
+inter-collect --stats europe extract \
+  -o <OUTPUT_DIR> \
+  -c <WORKERS:int> \
+  -b <BUFFER_MB:int> \
+  --force \
+  -v
+
+# status — show collection progress
+inter-collect --stats europe status -o <OUTPUT_DIR>
+
+# tree — display category hierarchy
+inter-collect --stats europe tree --depth <DEPTH:int> -v
+
+# rename — switch folder naming style
+inter-collect --stats europe rename <display|code> -o <OUTPUT_DIR> --dry-run -v
+```
+
+> **Not applicable for Eurostat:** `--scope`, `--formats`, `--year-from`, `--year-to` (silently ignored)
+
 ### Download Datasets
 
 ```bash
