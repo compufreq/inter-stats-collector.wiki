@@ -41,7 +41,22 @@ HDX complements the UNHCR Statistics API by providing **per-country refugee popu
 
 Base URL: `https://data.humdata.org/api/3/action/`
 
-## Source-Specific Options
+## Commands & Usage
+
+### Flag Compatibility
+
+| Flag | Supported | Notes |
+|------|:---------:|-------|
+| `--scope` | ✓ | Organization filter: slug or `all` (default: UNHCR) |
+| `--formats` | ✓ | Comma-separated formats (default: csv,xlsx,xls) |
+| `--year-from` / `--year-to` | ✗ | Not applicable — UNHCR source only |
+| `--concurrency` | ✓ | Default 5; HDX has no documented rate limits |
+| `--verify` | ✓ | Checks that data files (CSV/XLSX/XLS) exist on disk |
+| `--dry-run` | ✓ | Preview without downloading |
+| `--retry-failed` | ✓ | Retry previously failed datasets |
+| `--filter-path` | ✓ | Filter by group path |
+| `--filter-codes` | ✓ | Filter by CKAN package names |
+| `--folder-style` | ✓ | `display` (slugified) or `code` (raw CKAN names) |
 
 ### `--scope` (Organization Filter)
 
@@ -73,6 +88,41 @@ inter-collect --stats hdx --scope world-health-organization --formats csv collec
 # All organizations
 inter-collect --stats hdx --scope all collect
 ```
+
+### Check Collection Status
+
+```bash
+inter-collect --stats hdx status
+```
+
+### View Category Tree
+
+```bash
+inter-collect --stats hdx tree
+inter-collect --stats hdx tree --depth 3
+```
+
+### Rename Folders
+
+```bash
+inter-collect --stats hdx rename code --dry-run
+inter-collect --stats hdx rename display
+```
+
+### Filtering & Verification
+
+```bash
+# Download specific datasets by CKAN package name
+inter-collect --stats hdx collect --filter-codes unhcr-population-data-for-afg,unhcr-situations
+
+# Verify completed datasets have data files on disk
+inter-collect --stats hdx collect --verify
+
+# Retry previously failed datasets
+inter-collect --stats hdx collect --retry-failed
+```
+
+> **Note:** The flags `--year-from` and `--year-to` are silently ignored when used with `--stats hdx`. They only apply to the UNHCR Statistics API source.
 
 ## HDX Organizations Reference
 

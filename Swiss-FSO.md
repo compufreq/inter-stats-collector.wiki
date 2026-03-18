@@ -16,7 +16,22 @@
 
 Base URL: `https://ckan.opendata.swiss/api/3/action/`
 
-## Source-Specific Options
+## Commands & Usage
+
+### Flag Compatibility
+
+| Flag | Supported | Notes |
+|------|:---------:|-------|
+| `--scope` | ✓ | Organization filter: slug or `all` (default: BFS) |
+| `--formats` | ✓ | Comma-separated formats (default: csv,xls,ods,json) |
+| `--year-from` / `--year-to` | ✗ | Not applicable — UNHCR only |
+| `--concurrency` | ✓ | Default 5; no aggressive rate limiting |
+| `--verify` | ✓ | Checks that data files (CSV/XLS/ODS/JSON) exist on disk |
+| `--dry-run` | ✓ | Preview without downloading |
+| `--retry-failed` | ✓ | Retry previously failed datasets |
+| `--filter-path` | ✓ | Filter by group path |
+| `--filter-codes` | ✓ | Filter by CKAN package names |
+| `--folder-style` | ✓ | `display` (slugified) or `code` (raw CKAN names) |
 
 ### `--scope` (Organization Filter)
 
@@ -66,6 +81,41 @@ inter-collect --stats switzerland --scope bundesamt-fur-landestopografie-swissto
 # Specific org: Federal Office of Energy
 inter-collect --stats switzerland --scope bundesamt-fur-energie-bfe --formats csv collect
 ```
+
+### Check Collection Status
+
+```bash
+inter-collect --stats switzerland status
+```
+
+### View Category Tree
+
+```bash
+inter-collect --stats switzerland tree
+inter-collect --stats switzerland tree --depth 4
+```
+
+### Rename Folders
+
+```bash
+inter-collect --stats switzerland rename code --dry-run
+inter-collect --stats switzerland rename display
+```
+
+### Filtering & Verification
+
+```bash
+# Download specific datasets by CKAN package name
+inter-collect --stats switzerland collect --filter-codes rohholzbilanz3,erwerbstatige-inlandkonzept
+
+# Verify completed datasets have data files on disk
+inter-collect --stats switzerland collect --verify
+
+# Retry previously failed datasets
+inter-collect --stats switzerland collect --retry-failed
+```
+
+> **Note:** The flags `--year-from` and `--year-to` are silently ignored when used with `--stats switzerland`. They only apply to the UNHCR source.
 
 ## Files Per Dataset
 

@@ -20,19 +20,57 @@ Base URL: `https://api.unhcr.org/population/v1`
 
 Reference endpoints: `/countries/` (249 countries), `/regions/` (6 regions), `/years/` (1951-present)
 
-## Source-Specific Options
+## Commands & Usage
 
-### `--year-from` / `--year-to`
+### Flag Compatibility
+
+| Flag | Supported | Notes |
+|------|:---------:|-------|
+| `--scope` | ✗ | Not applicable — UNHCR has a single fixed API |
+| `--formats` | ✗ | Not applicable — always downloads JSON data |
+| `--year-from` | ✓ | Start year filter (default: 1951) |
+| `--year-to` | ✓ | End year filter (default: latest available) |
+| `--concurrency` | ✓ | **Auto-capped at 1** (UNHCR rate limits aggressively) |
+| `--verify` | ✓ | Checks that `_data.json` files exist on disk |
+| `--dry-run` | ✓ | Preview without downloading |
+| `--retry-failed` | ✓ | Retry datasets that failed due to 403/429 errors |
+| `--filter-path` | ✓ | Filter by endpoint path (e.g., `unhcr/population`) |
+| `--filter-codes` | ✓ | Filter by dataset codes (e.g., `population_2023,asylum-applications_2022`) |
+| `--folder-style` | ✓ | `display` (default) or `code` |
+
+### Year Filtering (`--year-from` / `--year-to`)
 
 ```bash
-# All years (default: 1951-present)
+# All years (default: 1951-present, ~450 datasets)
 inter-collect --stats unhcr collect
 
-# Specific range
+# Recent data only
 inter-collect --stats unhcr --year-from 2020 --year-to 2023 collect
 
 # From a year onward
 inter-collect --stats unhcr --year-from 2015 collect
+
+# Single year
+inter-collect --stats unhcr --year-from 2023 --year-to 2023 collect
+```
+
+### Download Datasets
+
+```bash
+# Download all endpoints, all years
+inter-collect --stats unhcr collect
+
+# Preview what would be downloaded
+inter-collect --stats unhcr collect --dry-run
+
+# Download specific endpoint+year combinations
+inter-collect --stats unhcr collect --filter-codes population_2023,demographics_2023
+
+# Retry previously failed datasets
+inter-collect --stats unhcr collect --retry-failed
+
+# Verify completed datasets have data files
+inter-collect --stats unhcr collect --verify
 ```
 
 ## Files Per Dataset
@@ -52,6 +90,28 @@ The UNHCR API has undocumented rate limits. The collector uses:
 - Sequential requests (concurrency: 1)
 - 2-second delay between requests
 - Exponential backoff on 429/5xx: 15s, 30s, 60s, 120s
+
+### Check Collection Status
+
+```bash
+inter-collect --stats unhcr status
+```
+
+### View Category Tree
+
+```bash
+inter-collect --stats unhcr tree
+inter-collect --stats unhcr tree --depth 3
+```
+
+### Rename Folders
+
+```bash
+inter-collect --stats unhcr rename code --dry-run
+inter-collect --stats unhcr rename display
+```
+
+> **Note:** The flags `--scope` and `--formats` are silently ignored when used with `--stats unhcr`. They only apply to Swiss and HDX sources. UNHCR data is always downloaded as JSON.
 
 ## Output Structure
 

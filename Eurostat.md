@@ -18,6 +18,92 @@
 
 Base URL: `https://ec.europa.eu/eurostat/api/dissemination`
 
+## Commands & Usage
+
+### Flag Compatibility
+
+| Flag | Supported | Notes |
+|------|:---------:|-------|
+| `--scope` | ✗ | Not applicable — Eurostat has a single source |
+| `--formats` | ✗ | Not applicable — always downloads TSV + SDMX + structural metadata |
+| `--year-from` / `--year-to` | ✗ | Not applicable — each dataset contains all available years |
+| `--concurrency` | ✓ | Default 5; safe to increase for Eurostat |
+| `--verify` | ✓ | Checks that TSV or SDMX data files exist on disk |
+| `--dry-run` | ✓ | Preview without downloading |
+| `--retry-failed` | ✓ | Retry datasets that failed in a previous run |
+| `--filter-path` | ✓ | Filter by catalog path (e.g., `database_by_themes/economy`) |
+| `--filter-codes` | ✓ | Filter by dataset codes (e.g., `prc_hicp_midx,ei_bsin_q_r2`) |
+| `--folder-style` | ✓ | `display` (human-readable) or `code` (raw codes) |
+
+### Download Datasets
+
+```bash
+# Download all ~10,400 datasets (default)
+inter-collect --stats europe collect
+
+# Preview what would be downloaded
+inter-collect --stats europe collect --dry-run
+
+# Download with higher concurrency
+inter-collect --stats europe collect --concurrency 10
+
+# Download specific datasets only
+inter-collect --stats europe collect --filter-codes prc_hicp_midx,nama_10_gdp
+
+# Download only datasets under a category path
+inter-collect --stats europe collect --filter-path database_by_themes/economy
+
+# Retry previously failed datasets
+inter-collect --stats europe collect --retry-failed
+
+# Verify completed datasets have actual data files, re-download if missing
+inter-collect --stats europe collect --verify
+```
+
+### Extract Compressed Files
+
+Eurostat delivers data as `.tsv.gz` and `.sdmx.xml.gz`. After collection, extract them:
+
+```bash
+# Extract all .gz files (auto-detects CPU cores for parallelism)
+inter-collect --stats europe extract
+
+# Extract with specific worker count and buffer size
+inter-collect --stats europe extract --concurrency 8 --buffer 128
+
+# Re-extract already extracted files
+inter-collect --stats europe extract --force
+```
+
+### Check Collection Status
+
+```bash
+inter-collect --stats europe status
+```
+
+### View Category Tree
+
+```bash
+# Show category tree (default depth 3)
+inter-collect --stats europe tree
+
+# Show deeper nesting
+inter-collect --stats europe tree --depth 5
+```
+
+### Rename Folders
+
+```bash
+# Switch from display names to raw codes
+inter-collect --stats europe rename code --dry-run
+inter-collect --stats europe rename code
+
+# Switch back to display names
+inter-collect --stats europe rename display
+```
+
+> **Note:** The flags `--scope`, `--formats`, `--year-from`, and `--year-to` are silently ignored when used with `--stats europe`. They only apply to Swiss/HDX and UNHCR sources respectively.
+
 ## Files Per Dataset
 
 For a dataset with code `prc_hicp_midx`, up to **9 files** are created:

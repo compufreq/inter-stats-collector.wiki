@@ -26,6 +26,68 @@ The ONS API has no documented hard rate limit but returns **429 Too Many Request
 - Retry-After header support
 - Recommended concurrency capped at 2
 
+## Commands & Usage
+
+### Flag Compatibility
+
+| Flag | Supported | Notes |
+|------|:---------:|-------|
+| `--scope` | ✗ | Not applicable — ONS is a single source |
+| `--formats` | ✗ | Not applicable — always downloads CSV + XLSX + CSV-W |
+| `--year-from` / `--year-to` | ✗ | Not applicable — each dataset contains all available years |
+| `--concurrency` | ✓ | **Auto-capped at 2** (ONS rate limits aggressively) |
+| `--verify` | ✓ | Checks that CSV/XLSX/CSV-W files exist on disk (not just metadata) |
+| `--dry-run` | ✓ | Preview without downloading |
+| `--retry-failed` | ✓ | Retry datasets that failed due to 429 errors |
+| `--filter-path` | ✓ | Filter by taxonomy path (e.g., `economy/inflationandpriceindices`) |
+| `--filter-codes` | ✓ | Filter by dataset codes (e.g., `cpih01,mm23`) |
+| `--folder-style` | ✓ | `display` (slugified titles) or `code` (raw codes) |
+
+### Download Datasets
+
+```bash
+# Download all ~337 ONS datasets
+inter-collect --stats uk collect
+
+# Preview what would be downloaded
+inter-collect --stats uk collect --dry-run
+
+# Download specific datasets
+inter-collect --stats uk collect --filter-codes cpih01,mm23,lms
+
+# Retry previously failed datasets (common after 429 rate limiting)
+inter-collect --stats uk collect --retry-failed
+
+# Verify completed datasets have actual data files (not just info/meta JSON)
+# This catches datasets that were marked complete but only have metadata
+# due to 429 errors during the original download
+inter-collect --stats uk collect --verify
+```
+
+> **Important:** ONS concurrency is automatically capped at 2 regardless of what you pass with `--concurrency`. This is because the ONS API returns 429 Too Many Requests under even moderate load.
+
+### Check Collection Status
+
+```bash
+inter-collect --stats uk status
+```
+
+### View Category Tree
+
+```bash
+inter-collect --stats uk tree
+inter-collect --stats uk tree --depth 4
+```
+
+### Rename Folders
+
+```bash
+inter-collect --stats uk rename code --dry-run
+inter-collect --stats uk rename display
+```
+
+> **Note:** The flags `--scope`, `--formats`, `--year-from`, and `--year-to` are silently ignored when used with `--stats uk`. They only apply to Swiss/HDX and UNHCR sources respectively.
+
 ## Files Per Dataset
 
 For a dataset with code `cpih01`, up to **5 files** are created:
