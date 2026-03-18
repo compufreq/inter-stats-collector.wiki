@@ -90,7 +90,7 @@ Use `--scope` to select which organization's datasets to download. Accepts any o
 | `bundesamt-fur-kommunikation-bakom` | Federal Office of Communications (BAKOM) | 121 |
 | `bundesamt-fur-gesundheit-bag` | Federal Office of Public Health (BAG) | 47 |
 
-*288 organizations total. Use `--scope all` to include everything, or query the [opendata.swiss Organization API](https://ckan.opendata.swiss/api/3/action/organization_list?all_fields=true) for the full list.*
+*288 organizations total. Use `--scope all` to include everything. Browse all organizations with the [Swiss Organizations Browser](https://compufreq.github.io/inter-stats-collector/swiss-orgs.html) or query the [opendata.swiss Organization API](https://ckan.opendata.swiss/api/3/action/organization_list?all_fields=true).*
 
 ### `--formats`
 - Default: `csv,xls,ods,json` (all downloadable data formats)

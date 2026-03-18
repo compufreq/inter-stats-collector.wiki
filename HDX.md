@@ -242,7 +242,7 @@ Use the **Scope Value** column as the `--scope` argument. 364 organizations have
 | `dhs` | The DHS Program | 175 |
 | `grid3` | GRID3 | 75 |
 
-*Plus ~250 more smaller organizations. Use `--scope all` to include everything, or query the [HDX Organization API](https://data.humdata.org/api/3/action/organization_list?all_fields=true) for the complete list.*
+*Plus ~250 more smaller organizations. Use `--scope all` to include everything. Browse all organizations with the [HDX Organizations Browser](https://compufreq.github.io/inter-stats-collector/hdx-orgs.html) or query the [HDX Organization API](https://data.humdata.org/api/3/action/organization_list?all_fields=true).*
 
 ## Files Per Dataset
 
