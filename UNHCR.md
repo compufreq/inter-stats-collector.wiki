@@ -5,6 +5,8 @@
 **API**: [UNHCR Population Statistics API](https://api.unhcr.org/docs/refugee-statistics.html)
 **Authentication**: None required
 
+**Contents:** [API Endpoints](#api-endpoints) · [Commands & Usage](#commands--usage) · [Quick Reference](#quick-reference-all-flags) · [Year Filtering](#year-filtering---year-from----year-to) · [Download](#download-datasets) · [Status](#check-collection-status) · [Tree](#view-category-tree) · [Rename](#rename-folders) · [Files Per Dataset](#files-per-dataset) · [Rate Limiting](#rate-limiting) · [Output Structure](#output-structure) · [License](#license)
+
 ## API Endpoints
 
 | Endpoint | Path | Data |

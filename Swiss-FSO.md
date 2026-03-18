@@ -5,6 +5,8 @@
 **API**: [opendata.swiss CKAN API](https://handbook.opendata.swiss/de/content/nutzen/api-nutzen.html)
 **Authentication**: None required
 
+**Contents:** [API Endpoints](#api-endpoints) · [Commands & Usage](#commands--usage) · [Quick Reference](#quick-reference-all-flags) · [--scope](#--scope-organization-filter) · [--formats](#--formats) · [Download](#download-datasets) · [Status](#check-collection-status) · [Tree](#view-category-tree) · [Rename](#rename-folders) · [Files Per Dataset](#files-per-dataset) · [Output Structure](#output-structure) · [License](#license)
+
 ## API Endpoints
 
 | Endpoint | URL | Purpose |

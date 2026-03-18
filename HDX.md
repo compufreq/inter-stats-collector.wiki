@@ -5,6 +5,8 @@
 **API**: [HDX CKAN API](https://data.humdata.org/faqs/devs)
 **Authentication**: None required for reads
 
+**Contents:** [About HDX](#about-hdx) · [Major Organizations](#major-organizations-on-hdx) · [API Endpoints](#api-endpoints) · [Commands & Usage](#commands--usage) · [Quick Reference](#quick-reference-all-flags) · [--scope](#--scope-organization-filter) · [--formats](#--formats) · [Download](#download-datasets) · [Status](#check-collection-status) · [Tree](#view-category-tree) · [Rename](#rename-folders) · [Organizations Reference](#hdx-organizations-reference) · [Files Per Dataset](#files-per-dataset) · [Output Structure](#output-structure) · [License](#license)
+
 ## About HDX
 
 The Humanitarian Data Exchange (HDX) is OCHA's open platform for sharing humanitarian data across crises and organisations. It's built on CKAN and hosts data from **481 organizations** including UN agencies, NGOs, governments, and research institutions.

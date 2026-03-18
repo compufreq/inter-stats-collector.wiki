@@ -5,6 +5,8 @@
 **API**: [Eurostat SDMX 2.1 Dissemination API](https://wikis.ec.europa.eu/display/EUROSTATHELP/API+SDMX+2.1+-+data+query)
 **Authentication**: None required
 
+**Contents:** [API Endpoints](#api-endpoints) · [Commands & Usage](#commands--usage) · [Quick Reference](#quick-reference-all-flags) · [Download](#download-datasets) · [Extract](#extract-compressed-files) · [Status](#check-collection-status) · [Tree](#view-category-tree) · [Rename](#rename-folders) · [Files Per Dataset](#files-per-dataset) · [Output Structure](#output-structure) · [Disk Space](#disk-space) · [License](#license)
+
 ## API Endpoints
 
 | Endpoint | URL | Purpose |
