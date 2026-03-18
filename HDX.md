@@ -70,11 +70,17 @@ Use `--scope` to select which organization's datasets to download. Accepts any C
 - Default: `csv,xlsx,xls` (all downloadable data formats)
 - Skips PDF, Web App, KMZ, and other non-data resources
 
-### Examples
+### Download Datasets
 
 ```bash
-# Default: UNHCR only
+# Download all UNHCR datasets (default)
 inter-collect --stats hdx collect
+
+# Preview what would be downloaded
+inter-collect --stats hdx collect --dry-run
+
+# Verify completed datasets have actual data files, re-download if missing
+inter-collect --stats hdx collect --verify
 
 # World Food Programme
 inter-collect --stats hdx --scope wfp collect
@@ -87,6 +93,12 @@ inter-collect --stats hdx --scope world-health-organization --formats csv collec
 
 # All organizations
 inter-collect --stats hdx --scope all collect
+
+# Download specific datasets by CKAN package name
+inter-collect --stats hdx collect --filter-codes unhcr-population-data-for-afg,unhcr-situations
+
+# Retry previously failed datasets
+inter-collect --stats hdx collect --retry-failed
 ```
 
 ### Check Collection Status
@@ -107,19 +119,6 @@ inter-collect --stats hdx tree --depth 3
 ```bash
 inter-collect --stats hdx rename code --dry-run
 inter-collect --stats hdx rename display
-```
-
-### Filtering & Verification
-
-```bash
-# Download specific datasets by CKAN package name
-inter-collect --stats hdx collect --filter-codes unhcr-population-data-for-afg,unhcr-situations
-
-# Verify completed datasets have data files on disk
-inter-collect --stats hdx collect --verify
-
-# Retry previously failed datasets
-inter-collect --stats hdx collect --retry-failed
 ```
 
 > **Note:** The flags `--year-from` and `--year-to` are silently ignored when used with `--stats hdx`. They only apply to the UNHCR Statistics API source.

@@ -63,11 +63,17 @@ Use `--scope` to select which organization's datasets to download. Accepts any o
 - Example: `--formats csv` for CSV only (~308 datasets)
 - Skips HTML, SERVICE, PDF, and other non-data resources automatically
 
-### Examples
+### Download Datasets
 
 ```bash
-# Default: BFS only, all formats
+# Download all BFS datasets, all formats (default)
 inter-collect --stats switzerland collect
+
+# Preview what would be downloaded
+inter-collect --stats switzerland collect --dry-run
+
+# Verify completed datasets have actual data files, re-download if missing
+inter-collect --stats switzerland collect --verify
 
 # CSV only
 inter-collect --stats switzerland --formats csv collect
@@ -78,8 +84,14 @@ inter-collect --stats switzerland --scope all collect
 # Specific org: swisstopo
 inter-collect --stats switzerland --scope bundesamt-fur-landestopografie-swisstopo collect
 
-# Specific org: Federal Office of Energy
+# Specific org: Federal Office of Energy, CSV only
 inter-collect --stats switzerland --scope bundesamt-fur-energie-bfe --formats csv collect
+
+# Download specific datasets by CKAN package name
+inter-collect --stats switzerland collect --filter-codes rohholzbilanz3,erwerbstatige-inlandkonzept
+
+# Retry previously failed datasets
+inter-collect --stats switzerland collect --retry-failed
 ```
 
 ### Check Collection Status
@@ -100,19 +112,6 @@ inter-collect --stats switzerland tree --depth 4
 ```bash
 inter-collect --stats switzerland rename code --dry-run
 inter-collect --stats switzerland rename display
-```
-
-### Filtering & Verification
-
-```bash
-# Download specific datasets by CKAN package name
-inter-collect --stats switzerland collect --filter-codes rohholzbilanz3,erwerbstatige-inlandkonzept
-
-# Verify completed datasets have data files on disk
-inter-collect --stats switzerland collect --verify
-
-# Retry previously failed datasets
-inter-collect --stats switzerland collect --retry-failed
 ```
 
 > **Note:** The flags `--year-from` and `--year-to` are silently ignored when used with `--stats switzerland`. They only apply to the UNHCR source.
