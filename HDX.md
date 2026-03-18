@@ -43,9 +43,13 @@ Base URL: `https://data.humdata.org/api/3/action/`
 
 ## Source-Specific Options
 
-### `--scope`
-- `bfs` (default): UNHCR datasets only (~244 with downloadable CSV/XLS)
-- `all`: All 481 organizations
+### `--scope` (Organization Filter)
+
+Use `--scope` to select which organization's datasets to download. Accepts any CKAN organization slug from the table below.
+
+- **(default)**: UNHCR datasets only (~244 with downloadable CSV/XLS)
+- `--scope all`: All 364+ organizations (~16,390 datasets)
+- `--scope ORG_SLUG`: Any specific organization
 
 ### `--formats`
 - Default: `csv,xlsx,xls` (all downloadable data formats)
@@ -57,12 +61,97 @@ Base URL: `https://data.humdata.org/api/3/action/`
 # Default: UNHCR only
 inter-collect --stats hdx collect
 
+# World Food Programme
+inter-collect --stats hdx --scope wfp collect
+
+# International Organization for Migration
+inter-collect --stats hdx --scope international-organization-for-migration collect
+
+# World Health Organization, CSV only
+inter-collect --stats hdx --scope world-health-organization --formats csv collect
+
 # All organizations
 inter-collect --stats hdx --scope all collect
-
-# CSV only
-inter-collect --stats hdx --formats csv collect
 ```
+
+## HDX Organizations Reference
+
+All 364 organizations with downloadable datasets. Use the **Scope Value** column as the `--scope` argument.
+
+<details>
+<summary><strong>Click to expand full organization list (364 organizations)</strong></summary>
+
+| Scope Value | Organization | Datasets |
+|-------------|-------------|----------|
+| `world-bank-group` | World Bank Group | 4,792 |
+| `hot` | Humanitarian OpenStreetMap Team (HOT) | 2,612 |
+| `worldpop` | WorldPop | 1,569 |
+| `unosat` | United Nations Satellite Centre (UNOSAT) | 1,454 |
+| `unhcr` | UNHCR - The UN Refugee Agency | 1,137 |
+| `fewsnet` | FEWS NET | 847 |
+| `heidelberg-institute-for-geoinformation-technology` | HeiGIT | 785 |
+| `world-health-organization` | World Health Organization | 683 |
+| `hdx` | HDX | 609 |
+| `kontur` | Kontur | 502 |
+| `wfp` | WFP - World Food Programme | 492 |
+| `copernicus` | Copernicus | 478 |
+| `fao` | Food and Agriculture Organization (FAO) | 441 |
+| `international-displacement-monitoring-centre-idmc` | Internal Displacement Monitoring Centre (IDMC) | 426 |
+| `unicef-data` | UNICEF Data and Analytics (HQ) | 354 |
+| `unhabitat-das` | UN Human Settlements Programme (UN-Habitat) | 284 |
+| `international-organization-for-migration` | International Organization for Migration (IOM) | 273 |
+| `unesco` | UNESCO | 251 |
+| `climate-trace` | Climate TRACE | 249 |
+| `wof` | Who's On First | 248 |
+| `acled` | Armed Conflict Location & Event Data Project (ACLED) | 246 |
+| `iati` | International Aid Transparency Initiative | 242 |
+| `ocha-fts` | OCHA Financial Tracking System (FTS) | 239 |
+| `unep-wcmc` | UN Environment Programme WCMC | 239 |
+| `ourairports` | OurAirports | 235 |
+| `undp-human-development-reports-office` | UNDP Human Development Reports Office (HDRO) | 228 |
+| `meta` | AI and Data for Good at Meta | 223 |
+| `ocha-fiss` | OCHA Field Information Services Section (FISS) | 220 |
+| `united-nations-office-for-disaster-risk-reduction-unisdr` | UN Office for Disaster Risk Reduction (UNDRR) | 208 |
+| `healthsites` | Global Healthsites Mapping Project | 205 |
+| `ifrc` | International Federation of Red Cross and Red Crescent Societies (IFRC) | 199 |
+| `views` | Violence & Impacts Early-Warning System | 193 |
+| `immap` | iMMAP Inc. | 185 |
+| `portwatch` | PortWatch | 184 |
+| `transparencyinternational` | Transparency International | 184 |
+| `hdx-hapi` | HDX Humanitarian API Data | 178 |
+| `ocha-rolac` | OCHA Latin America and the Caribbean (ROLAC) | 177 |
+| `dhs` | The DHS Program | 175 |
+| `gcf` | Green Climate Fund | 138 |
+| `cred` | Centre for Research on the Epidemiology of Disasters | 135 |
+| `reach-initiative` | REACH Initiative | 134 |
+| `geoboundaries` | geoBoundaries | 130 |
+| `ocha-rosea` | OCHA Regional Office for Southern and Eastern Africa (ROSEA) | 127 |
+| `oxford-poverty-human-development-initiative` | Oxford Poverty & Human Development Initiative | 127 |
+| `hla` | Hub Latin America | 115 |
+| `data-for-children-collaborative` | Data for Children Collaborative | 106 |
+| `ocha-hpc-tools` | OCHA Humanitarian Programme Cycle Tools (HPC Tools) | 106 |
+| `ocha-roap` | OCHA Regional Office for Asia and the Pacific (ROAP) | 106 |
+| `unfpa` | UNFPA | 103 |
+| `ocha-rowca` | OCHA West and Central Africa (ROWCA) | 102 |
+| `ocha-sudan` | OCHA Sudan | 96 |
+| `3is` | 3iS | 74 |
+| `grid3` | GRID3 | 75 |
+| `accion-contra-el-hambre-gis4tech` | Accion contra el Hambre - GIS4tech | 62 |
+| `fields-data` | Fields Data | 61 |
+| `clear` | CLEAR Global | 55 |
+| `american-red-cross` | American Red Cross | 42 |
+| `ocha-somalia` | OCHA Somalia | 34 |
+| `pacific-community` | Pacific Community | 35 |
+| `ocha-south-sudan` | OCHA South Sudan | 36 |
+| `ocha-venezuela` | OCHA Venezuela | 25 |
+| `ocha-syria` | OCHA Syria | 24 |
+| `ocha-ukraine` | OCHA Ukraine | 19 |
+| `british-red-cross` | British Red Cross Maps Team | 18 |
+| `ocha-yemen` | OCHA Yemen | 17 |
+
+*Plus ~300 more smaller organizations. Use `--scope all` to include everything, or query the [HDX API](https://data.humdata.org/api/3/action/organization_list?all_fields=true) for the full list.*
+
+</details>
 
 ## Files Per Dataset
 
