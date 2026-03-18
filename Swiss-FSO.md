@@ -18,9 +18,30 @@ Base URL: `https://ckan.opendata.swiss/api/3/action/`
 
 ## Source-Specific Options
 
-### `--scope`
-- `bfs` (default): ~3,277 datasets from the Federal Statistical Office only
-- `all`: ~14,300 datasets from all 288 Swiss government organizations
+### `--scope` (Organization Filter)
+
+Use `--scope` to select which organization's datasets to download. Accepts any opendata.swiss organization slug.
+
+- **(default)**: BFS only — `bundesamt-fur-statistik-bfs` (~3,277 datasets)
+- `--scope all`: All 288 organizations (~6,700+ datasets with downloadable resources)
+- `--scope ORG_SLUG`: Any specific organization
+
+**Swiss Federal Agencies:**
+
+| Scope Value | Organization | Datasets |
+|-------------|-------------|----------|
+| `bundesamt-fur-statistik-bfs` | Federal Statistical Office (BFS) **(default)** | 3,277 |
+| `agis_service_center` | AGIS Service Center | 740 |
+| `amt-fuer-statistik-fl` | Office of Statistics (Liechtenstein) | 459 |
+| `amt-geoinformation-sz` | Office for Geoinformation (Schwyz) | 236 |
+| `amt-fuer-geoinformation-des-kantons-bern` | Geoinformation Office (Bern) | 205 |
+| `amt-fuer-raumentwicklung-und-geoinformation-areg-kanton-st-gallen` | Spatial Development (St. Gallen) | 186 |
+| `bundesamt-fur-landestopografie-swisstopo` | Federal Office of Topography (swisstopo) | 180 |
+| `bundesamt-fur-energie-bfe` | Federal Office of Energy (BFE) | 124 |
+| `bundesamt-fur-kommunikation-bakom` | Federal Office of Communications (BAKOM) | 121 |
+| `bundesamt-fur-gesundheit-bag` | Federal Office of Public Health (BAG) | 47 |
+
+*288 organizations total. Use `--scope all` to include everything, or query the [opendata.swiss Organization API](https://ckan.opendata.swiss/api/3/action/organization_list?all_fields=true) for the full list.*
 
 ### `--formats`
 - Default: `csv,xls,ods,json` (all downloadable data formats)
@@ -39,8 +60,11 @@ inter-collect --stats switzerland --formats csv collect
 # All organizations
 inter-collect --stats switzerland --scope all collect
 
-# Combined
-inter-collect --stats switzerland --scope all --formats csv,xls collect
+# Specific org: swisstopo
+inter-collect --stats switzerland --scope bundesamt-fur-landestopografie-swisstopo collect
+
+# Specific org: Federal Office of Energy
+inter-collect --stats switzerland --scope bundesamt-fur-energie-bfe --formats csv collect
 ```
 
 ## Files Per Dataset
