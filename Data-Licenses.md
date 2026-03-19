@@ -11,6 +11,8 @@ This tool downloads data from official public sources. All downloaded data remai
 | **Swiss FSO** | [opendata.swiss Terms](https://opendata.swiss/en/terms-of-use) | Varies by dataset | Required |
 | **UNHCR** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Allowed | Required |
 | **HDX** | Varies (CC BY-IGO, CC BY, CC0, etc.) | Usually allowed | Usually required |
+| **Netherlands** | [CC0 / CC BY](https://data.overheid.nl/en) | Allowed | Required (CC BY) or none (CC0) |
+| **Germany** | [DL-DE-BY-2.0](https://www.govdata.de/dl-de/by-2-0) / CC BY 4.0 | Allowed | Required |
 
 ## Eurostat
 
@@ -50,6 +52,22 @@ This tool downloads data from official public sources. All downloaded data remai
 - **Other common licenses**: CC BY, CC BY-SA, ODC-ODbL, ODC-BY, CC0
 - **Check**: Each dataset's `_info.json` includes `license_url` and `license_title`
 - [HDX license FAQ](https://data.humdata.org/faqs/licenses)
+
+## Netherlands
+
+- **License**: CC0 (Public Domain) or CC BY (varies per dataset)
+- **Commercial use**: Allowed on all datasets
+- **Attribution**: Required for CC BY datasets; not required for CC0
+- Most Dutch government data is published under CC0 (no restrictions)
+- [data.overheid.nl](https://data.overheid.nl/en)
+
+## Germany
+
+- **License**: Datenlizenz Deutschland – Namensnennung 2.0 (DL-DE-BY-2.0) or CC BY 4.0
+- **Commercial use**: Allowed
+- **Attribution**: Required — cite source name and date
+- DL-DE-BY-2.0 is equivalent to CC BY in effect — designed for German public sector data
+- [GovData License Information](https://www.govdata.de/informationen/lizenzen)
 
 ## This Tool
 
