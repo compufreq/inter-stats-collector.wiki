@@ -69,7 +69,9 @@ This tool downloads data from official public sources. All downloaded data remai
 - DL-DE-BY-2.0 is equivalent to CC BY in effect — designed for German public sector data
 - [GovData License Information](https://www.govdata.de/informationen/lizenzen)
 
-## This Tool
+The tool is a download client only — it does not bundle or redistribute any data. The data licenses above govern your use of the downloaded data, not the tool itself.
+
+## This Tool License
 
 This tool is licensed under the **Business Source License 1.1 (BSL 1.1)**.
 
@@ -77,5 +79,3 @@ This tool is licensed under the **Business Source License 1.1 (BSL 1.1)**.
 - Production / commercial use: Requires a commercial license from the author
 - Licensor: Alaa Alhorani
 - [Full license text](https://github.com/compufreq/inter-stats-collector/blob/main/LICENSE)
-
-The tool is a download client only — it does not bundle or redistribute any data. The data licenses above govern your use of the downloaded data, not the tool itself.
