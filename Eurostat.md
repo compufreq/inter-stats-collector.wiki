@@ -2,7 +2,7 @@
 
 **CLI flag**: `--stats europe`
 **Datasets**: ~10,400
-**API**: [Eurostat SDMX 2.1 Dissemination API](https://wikis.ec.europa.eu/display/EUROSTATHELP/API+SDMX+2.1+-+data+query)
+**API**: [Eurostat SDMX 2.1 Dissemination API](https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-detailed-guidelines/sdmx2-1)
 **Authentication**: None required
 
 **Contents:** [API Endpoints](Eurostat#api-endpoints) · [Commands & Usage](Eurostat#commands--usage) · [Quick Reference](Eurostat#quick-reference-all-flags) · [Download](Eurostat#download-datasets) · [Extract](Eurostat#extract-compressed-files) · [Status](Eurostat#check-collection-status) · [Tree](Eurostat#view-category-tree) · [Rename](Eurostat#rename-folders) · [Files Per Dataset](Eurostat#files-per-dataset) · [Output Structure](Eurostat#output-structure) · [Disk Space](Eurostat#disk-space) · [License](Eurostat#license)

@@ -172,4 +172,4 @@ stats_data/unhcr/
 
 - Commercial use: Allowed
 - Attribution: Required — *"UNHCR Refugee Population Statistics Database"*
-- [UNHCR Terms of Use for Datasets](https://www.unhcr.org/what-we-do/data-and-publications/data-and-statistics/terms-use-datasets)
+- [UNHCR Terms of Use for Datasets](https://www.unhcr.org/us/terms-use-datasets)

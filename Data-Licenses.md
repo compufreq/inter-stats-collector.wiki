@@ -43,7 +43,7 @@ This tool downloads data from official public sources. All downloaded data remai
 - **License**: Creative Commons Attribution 4.0 International (CC BY 4.0)
 - **Attribution**: *"UNHCR Refugee Population Statistics Database"*
 - **Disclaimer**: UNHCR disclaims all warranties. Users ensure appropriate use.
-- [Terms of use](https://www.unhcr.org/what-we-do/data-and-publications/data-and-statistics/terms-use-datasets)
+- [Terms of use](https://www.unhcr.org/us/terms-use-datasets)
 
 ## HDX
 
